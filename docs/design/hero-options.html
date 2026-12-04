@@ -1,0 +1,250 @@
+<title>Opsi Gambar Hero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: perbandingan tiga opsi gambar hero untuk beranda
+   IDEA lembar contoh desain: setiap opsi tampil sebagai beranda jadi, bukan sketsa
+   PICTURE tiga pemandangan SVG padat berlapis, dibingkai dedaunan, dengan kartu pencarian di tepi bawah
+   COLOUR latar putih/gelap, tinta hampir hitam, teal produk sebagai aksen
+   TYPE Plus Jakarta Sans 800 untuk judul + 400/600 untuk teks
+   LAYOUT laptop: opsi bertumpuk, gambar lebar, catatan di sampingnya; ponsel: gambar lalu catatan */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#14181c,#eef1f3);--muted:light-dark(#5b646c,#a3adb5);--line:light-dark(#e3e7ea,#262c31);--teal:light-dark(#0f7c8c,#5cc3d1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lead{color:var(--muted);max-width:66ch;margin:0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start;padding-block:28px;border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+.hero{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#123}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 42%,rgba(0,0,0,.50))}
+.nav{position:absolute;left:4%;right:4%;top:5%;display:flex;align-items:center;gap:16px;color:#fff;font-weight:600;font-size:clamp(9px,1.1vw,13px)}
+.logo{font-weight:800;font-size:1.35em;margin-right:auto}
+.nav .btn{background:#fff;color:#14181c;border-radius:999px;padding:.4em 1em}
+.title{position:absolute;left:4%;bottom:27%;color:#fff;font-weight:800;font-size:clamp(16px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;max-width:62%;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.search{position:absolute;left:4%;right:4%;bottom:5%;background:#fff;color:#14181c;border-radius:12px;display:grid;grid-template-columns:1.3fr 1.5fr 1fr auto;gap:8px;padding:8px;font-size:clamp(8px,1vw,12px);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.f{border:1px solid #dfe3e6;border-radius:8px;padding:.45em .7em}
+.f b{display:block;font-size:.85em;color:#5b646c;font-weight:600}
+.go{background:#0f7c8c;color:#fff;border-radius:8px;font-weight:800;display:grid;place-items:center;padding:0 1.6em}
+.notes h2{font-size:22px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.notes p{margin:0 0 10px;color:var(--muted)}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--teal);margin-bottom:6px}
+.photo{border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.photo h2{font-size:22px;margin:0 0 6px}
+.photo p{margin:0;color:var(--muted)}
+@media(max-width:760px){.opt{grid-template-columns:minmax(0,1fr)}.photo{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:1fr 1fr}.go{padding:.5em}.nav .hide{display:none}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Tiga opsi gambar untuk beranda</h1>
+  <p class="lead">Versi kedua, lebih ramai: dedaunan dan bunga membingkai sudut gambar, lebih banyak lapisan dan detail di tengahnya. Semuanya ilustrasi SVG buatan sendiri, tanpa urusan lisensi. Tata letaknya sama dengan contohmu, dengan kolom pencarian untuk hotel.</p>
+
+  <section class="opt">
+    <div class="hero" id="h1"></div>
+    <div class="notes">
+      <span class="tag">Opsi A</span>
+      <h2>Fajar di pegunungan</h2>
+      <p>Dua gunung berapi berasap, hutan, desa beratap merah, sawah berundak dengan jalan berkelok, dan minibus kecil.</p>
+      <ul><li>Paling dekat dengan suasana contoh</li><li>Terasa Indonesia tanpa ikon tempat tertentu</li></ul>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="hero" id="h2"></div>
+    <div class="notes">
+      <span class="tag">Opsi B</span>
+      <h2>Pantai sore</h2>
+      <p>Vila di atas air dengan dermaga, perahu jukung berlayar warna-warni, pulau berpalem, payung pantai, dan kamboja di sudut.</p>
+      <ul><li>Langsung bercerita "liburan dan menginap"</li><li>Selaras dengan warna teal produk</li></ul>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="hero" id="h3"></div>
+    <div class="notes">
+      <span class="tag">Opsi C</span>
+      <h2>Kota senja</h2>
+      <p>Gedung bertingkat dengan ribuan jendela menyala, papan nama hotel, jembatan berlampu, mobil, sungai yang memantulkan cahaya, bintang, dan pesawat.</p>
+      <ul><li>Cocok untuk perjalanan kerja dan staycation</li><li>Judul putih paling mudah terbaca</li></ul>
+    </div>
+  </section>
+
+  <section class="photo">
+    <div><h2>Opsi D: foto sungguhan</h2><p>Foto bebas lisensi dari Unsplash atau Pexels (boleh dipakai komersial tanpa bayar). Paling realistis, tetapi kamu yang memilih fotonya, dan berkasnya perlu dioptimalkan supaya halaman tetap cepat.</p></div>
+    <div><h2>Yang sama di semua opsi</h2><p>Lapisan gelap di atas dan bawah gambar menjaga teks tetap kontras. Di ponsel, kolom pencarian ditumpuk dan gambar dipotong ke bagian tengahnya.</p></div>
+  </section>
+</div></div>
+
+<script>
+{
+const chrome = (title) => `<div class="shade"></div>
+<div class="nav"><span class="logo">Logo</span><span class="hide">Hotel</span><span class="hide">Pesanan saya</span><span class="btn">Masuk</span></div>
+<div class="title">${title}</div>
+<div class="search"><div class="f"><b>Tujuan</b>Bali</div><div class="f"><b>Check-in – Check-out</b>Jum, 18 Des – Min, 20 Des</div><div class="f"><b>Tamu</b>2 orang, 1 kamar</div><div class="go">Cari</div></div>`;
+const svg = (defs, body) => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+const grad = (id, stops, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+
+let seed = 7;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const R = (a, b) => a + rnd() * (b - a);
+const pick = (list) => list[Math.floor(rnd() * list.length)];
+const times = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+
+/* Bahan gambar yang dipakai ulang */
+const cloud = (x, y, s, light, shade) => {
+  const puffs = [[0, 0, 60], [55, -28, 72], [125, -8, 60], [178, 12, 44], [-52, 14, 42]];
+  return `<g transform="translate(${x} ${y}) scale(${s})">` +
+    puffs.map(([dx, dy, r]) => `<circle cx="${dx}" cy="${dy + 12}" r="${r}" fill="${shade}"/>`).join('') +
+    `<ellipse cx="62" cy="40" rx="150" ry="22" fill="${shade}"/>` +
+    puffs.map(([dx, dy, r]) => `<circle cx="${dx - 5}" cy="${dy - 5}" r="${r * 0.9}" fill="${light}"/>`).join('') + '</g>';
+};
+const birds = (n, x0, y0, w, h, color) => times(n, () => {
+  const x = R(x0, x0 + w), y = R(y0, y0 + h), s = R(0.6, 1.4);
+  return `<path d="M${x - 12 * s} ${y - 5 * s} Q${x - 6 * s} ${y - 10 * s} ${x} ${y} Q${x + 6 * s} ${y - 10 * s} ${x + 12 * s} ${y - 5 * s}" stroke="${color}" stroke-width="${2.6 * s}" fill="none" stroke-linecap="round"/>`;
+});
+const leaf = (x, y, rot, len, wid, fill, vein) => {
+  const L = len, W = wid;
+  const veins = times(7, (i) => {
+    const t = (i + 1) / 8, yy = -L * t, ww = W * Math.sin(Math.PI * t) * 0.85;
+    return `<path d="M0 ${yy} L${ww} ${yy - ww * 0.55} M0 ${yy} L${-ww} ${yy - ww * 0.55}" stroke="${vein}" stroke-width="2.4" opacity=".45"/>`;
+  });
+  return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0 C${W} ${-L * 0.25} ${W * 0.9} ${-L * 0.75} 0 ${-L} C${-W * 0.9} ${-L * 0.75} ${-W} ${-L * 0.25} 0 0Z" fill="${fill}"/><path d="M0 0 C${W} ${-L * 0.25} ${W * 0.9} ${-L * 0.75} 0 ${-L}Z" fill="#000" opacity=".16"/><path d="M0 0 L0 ${-L * 0.97}" stroke="${vein}" stroke-width="3.5" opacity=".55"/>${veins}</g>`;
+};
+const corner = (x, y, dir, n, scale, palette) => times(n, () =>
+  leaf(x + R(-40, 40) * dir, y + R(-10, 30), dir * R(-8, 78), R(190, 340) * scale, R(48, 95) * scale, pick(palette), '#0b2416'));
+const bez = (p, t) => {
+  const u = 1 - t;
+  return [0, 1].map((k) => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]);
+};
+const vine = (p, n, palette, stroke) => {
+  let out = `<path d="M${p[0]} C${p[1]} ${p[2]} ${p[3]}" stroke="${stroke}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  for (let i = 1; i <= n; i++) {
+    const [x, y] = bez(p, i / (n + 1));
+    out += leaf(x, y, R(115, 175), R(70, 120), R(22, 34), pick(palette), '#0b2416');
+    out += leaf(x, y, R(185, 245), R(70, 120), R(22, 34), pick(palette), '#0b2416');
+  }
+  return out;
+};
+const flower = (x, y, s, petal, heart) => `<g transform="translate(${x} ${y}) scale(${s})">${times(5, (i) => `<ellipse cx="0" cy="-17" rx="12" ry="19" fill="${petal}" transform="rotate(${i * 72})"/>`)}<circle r="8" fill="${heart}"/></g>`;
+const roundTree = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-30" width="8" height="30" fill="#4a3424"/><circle cx="0" cy="-50" r="28" fill="${c[0]}"/><circle cx="-16" cy="-38" r="20" fill="${c[0]}"/><circle cx="16" cy="-38" r="20" fill="${c[0]}"/><circle cx="-6" cy="-56" r="16" fill="${c[1]}"/><circle cx="7" cy="-64" r="8" fill="${c[2]}"/></g>`;
+const coneTree = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-16" width="6" height="16" fill="#3c2a1c"/><path d="M0 -90 L24 -16 H-24Z" fill="${c}"/><path d="M0 -90 L24 -16 H0Z" fill="#000" opacity=".18"/></g>`;
+const palm = (x, y, s, lean, frond, trunk) => {
+  const tx = 60 * lean, ty = -260;
+  let out = `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q${tx * 0.2} ${ty * 0.55} ${tx} ${ty}" stroke="${trunk}" stroke-width="18" fill="none" stroke-linecap="round"/>`;
+  out += times(9, (i) => { const [px, py] = [tx * ((i + 1) / 10) ** 1.6, ty * (i + 1) / 10]; return `<path d="M${px - 8} ${py} h16" stroke="#000" stroke-opacity=".2" stroke-width="3"/>`; });
+  out += times(9, (i) => leaf(tx, ty, -150 + i * 37 + R(-8, 8), R(120, 160), 22, frond[i % frond.length], '#0b2416'));
+  return out + `<circle cx="${tx}" cy="${ty + 6}" r="10" fill="#6b4a2a"/></g>`;
+};
+const house = (x, y, s, wall, roof) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-24" width="40" height="24" fill="${wall}"/><path d="M-30 -21 L-12 -44 H12 L30 -21Z" fill="${roof}"/><path d="M0 -44 H12 L30 -21 H0Z" fill="#000" opacity=".18"/><rect x="-5" y="-14" width="10" height="14" fill="#5a3a26"/><rect x="9" y="-18" width="7" height="7" fill="#ffe2a8"/></g>`;
+
+/* Opsi A: fajar di pegunungan */
+seed = 7;
+const greens = ['#1f5a35', '#2e7a45', '#174a2b', '#3c8d4f', '#26663c'];
+const terraces = times(9, (i) => {
+  const y = 668 + i * 30, off = R(-30, 30);
+  return `<path d="M-20 ${y} C 300 ${y - 34 + off}, 650 ${y + 24}, 950 ${y - 12} S 1400 ${y - 40 + off}, 1620 ${y - 6} V${y + 26} H-20Z" fill="${i % 2 ? '#7fa847' : '#95bb55'}"/><path d="M-20 ${y} C 300 ${y - 34 + off}, 650 ${y + 24}, 950 ${y - 12} S 1400 ${y - 40 + off}, 1620 ${y - 6}" fill="none" stroke="#d9efe6" stroke-width="5" opacity=".8"/>`;
+});
+const smoke = times(8, (i) => `<circle cx="${905 + i * 26 + R(-6, 6)}" cy="${222 - i * 30}" r="${16 + i * 7}" fill="#eef1ef" opacity="${0.75 - i * 0.08}"/>`);
+const forest = times(60, (i) => {
+  const x = i * 28 + R(-10, 10), y = 612 + Math.sin(i / 5) * 14 + R(-6, 8);
+  return rnd() > 0.45 ? roundTree(x, y, R(0.55, 0.85), ['#2f6a3f', '#3f8350', '#62a564']) : coneTree(x, y, R(0.55, 0.8), pick(['#24563a', '#2c6644']));
+});
+const village = times(12, (i) => house(1100 + i * 32 + R(-8, 8), 648 + R(-12, 10) + (i % 3) * 6, R(0.7, 1), pick(['#f4e3c3', '#efe8dc', '#f8d9b0']), pick(['#b9462f', '#a43a26', '#c9573a'])));
+const sceneA = svg(
+  grad('sa', [[0, '#79b4d8'], [0.45, '#f6c49a'], [0.8, '#fbdcb0'], [1, '#e3efe7']]) + grad('va', [[0, '#5e7f90'], [1, '#476676']]),
+  `<rect width="1600" height="900" fill="url(#sa)"/>
+  <circle cx="1180" cy="300" r="170" fill="#fff3d2" opacity=".28"/><circle cx="1180" cy="300" r="110" fill="#fff3d2" opacity=".45"/><circle cx="1180" cy="300" r="70" fill="#fff8e6"/>
+  ${cloud(120, 150, 0.9, '#fff7ee', '#f3d7c3')}${cloud(480, 90, 0.6, '#fff7ee', '#f3d7c3')}${cloud(1320, 140, 0.75, '#fff7ee', '#f3d7c3')}${cloud(780, 210, 0.45, '#fff7ee', '#f3d7c3')}${cloud(1500, 330, 0.5, '#fff7ee', '#f3d7c3')}
+  ${birds(11, 300, 170, 420, 120, '#3b3a46')}
+  <path d="M0 520 L180 430 L360 480 L560 380 L760 470 L1000 410 L1260 470 L1440 400 L1600 450 V900 H0Z" fill="#a9bdd0" opacity=".75"/>
+  <path d="M120 600 L360 330 Q380 312 400 330 L640 600Z" fill="#7e9aab"/><path d="M380 322 L640 600 H470Z" fill="#6c8899"/>
+  <path d="M360 330 Q380 312 400 330 L430 366 L404 358 L380 384 L356 358 L334 368Z" fill="#f2f4f3"/>
+  <path d="M560 620 L870 245 Q900 220 930 245 L1260 620Z" fill="url(#va)"/><path d="M900 236 L1260 620 H1020Z" fill="#3f5c6a"/>
+  <path d="M870 245 Q900 220 930 245 L985 312 L950 300 L920 336 L892 302 L852 318Z" fill="#eef1f0"/>
+  ${smoke}
+  <path d="M-20 640 C 250 570, 470 610, 720 580 S 1220 570, 1620 610 V900 H-20Z" fill="#3a6845"/>
+  ${forest}${village}
+  <rect y="662" width="1600" height="238" fill="#86ad4c"/>${terraces}
+  <path d="M540 900 C 640 820, 860 820, 900 760 S 1000 690, 1080 662" stroke="#e9dcbc" stroke-width="34" fill="none"/>
+  <path d="M540 900 C 640 820, 860 820, 900 760 S 1000 690, 1080 662" stroke="#fff" stroke-width="2" stroke-dasharray="14 14" fill="none" opacity=".7"/>
+  <g transform="translate(905 748) rotate(-28)"><rect x="-26" y="-16" width="52" height="22" rx="5" fill="#c8302b"/><rect x="-20" y="-12" width="40" height="8" fill="#dff1f5"/><circle cx="-14" cy="7" r="5" fill="#222"/><circle cx="14" cy="7" r="5" fill="#222"/></g>
+  ${palm(260, 760, 0.55, 0.4, greens, '#6a5038')}${palm(1300, 720, 0.5, -0.5, greens, '#6a5038')}${palm(1420, 760, 0.6, 0.3, greens, '#6a5038')}${palm(700, 700, 0.42, -0.3, greens, '#6a5038')}
+  ${vine([[-30, 40], [160, 70], [320, 150], [560, 200]], 9, greens, '#3b2a1f')}
+  ${corner(0, 930, 1, 13, 1, greens)}${corner(1600, 930, -1, 13, 1, greens)}
+  ${flower(150, 790, 1.3, '#e2363a', '#ffd34d')}${flower(80, 700, 1, '#ef5a3c', '#ffd34d')}${flower(1480, 780, 1.2, '#e2363a', '#ffd34d')}${flower(1540, 690, 0.9, '#f06c45', '#ffd34d')}`);
+
+/* Opsi B: pantai sore */
+seed = 21;
+const fronds = ['#1d5a3a', '#2a7448', '#174d30', '#358a55'];
+const sparkle = times(70, () => { const x = R(0, 1600), y = R(570, 760), w = R(20, 90); return `<rect x="${x}" y="${y}" width="${w}" height="3" rx="1.5" fill="#fff" opacity="${R(0.25, 0.6)}"/>`; });
+const glitter = times(16, (i) => `<rect x="${640 - (18 - i) * 4 + R(-20, 20)}" y="${560 + i * 12}" width="${120 - i * 4}" height="5" rx="2.5" fill="#ffe5b0" opacity=".8"/>`);
+const villas = times(6, (i) => {
+  const x = 930 + i * 105, y = 620 - i * 6;
+  return `<g transform="translate(${x} ${y})">${times(4, (k) => `<rect x="${-32 + k * 20}" y="0" width="5" height="44" fill="#5a3b25"/>`)}<rect x="-40" y="-6" width="84" height="10" fill="#7a5233"/><rect x="-32" y="-44" width="68" height="38" fill="#f4e4c8"/><rect x="-22" y="-34" width="16" height="16" fill="#ffd98f"/><rect x="6" y="-34" width="16" height="16" fill="#ffd98f"/><path d="M-50 -40 L2 -84 L54 -40Z" fill="#a4733f"/>${times(6, (k) => `<path d="M${-42 + k * 16} -42 L${-20 + k * 8} -74" stroke="#6e4a26" stroke-width="2" opacity=".5"/>`)}</g>`;
+});
+const pier = `<path d="M960 664 L1560 628 L1600 650 L1600 662 L960 676Z" fill="#8a5d3a"/>${times(22, (i) => `<rect x="${965 + i * 28}" y="${666 - i * 1.6}" width="5" height="40" fill="#5a3b25"/>`)}`;
+const boat = (x, y, s, sail) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 0 Q0 26 70 0 Q60 -6 -60 -6Z" fill="#fafafa"/><path d="M-70 0 Q0 26 70 0" stroke="#d23a2f" stroke-width="5" fill="none"/><path d="M-80 14 H80" stroke="#3a2a1f" stroke-width="4"/><path d="M-40 -2 L-56 14 M40 -2 L56 14" stroke="#3a2a1f" stroke-width="3"/><path d="M0 -6 L0 -110" stroke="#3a2a1f" stroke-width="4"/><path d="M2 -106 L60 -14 L2 -14Z" fill="${sail}"/><path d="M-2 -96 L-46 -16 L-2 -16Z" fill="${sail}" opacity=".75"/></g>`;
+const umbrella = (x, y, c1, c2) => `<g transform="translate(${x} ${y})"><path d="M0 0 V-80" stroke="#5a3b25" stroke-width="5"/><path d="M-70 -78 Q0 -140 70 -78Z" fill="${c1}"/><path d="M-24 -78 Q0 -140 24 -78Z" fill="${c2}"/><rect x="-60" y="-14" width="70" height="10" rx="4" fill="#fff" opacity=".9"/><path d="M-56 -4 v12 M4 -4 v12" stroke="#cfcfcf" stroke-width="4"/></g>`;
+const sceneB = svg(
+  grad('sb', [[0, '#3c7fbf'], [0.45, '#f39a74'], [0.75, '#ffc98f'], [1, '#ffe1b4']]) + grad('sea', [[0, '#27b1b0'], [1, '#085f70']]),
+  `<rect width="1600" height="900" fill="url(#sb)"/>
+  <circle cx="700" cy="500" r="190" fill="#fff0c4" opacity=".25"/><circle cx="700" cy="500" r="105" fill="#fff1c9"/>
+  ${cloud(80, 140, 0.85, '#ffe3d2', '#f1a99a')}${cloud(420, 230, 0.55, '#ffe3d2', '#f1a99a')}${cloud(1040, 120, 0.9, '#ffe3d2', '#f1a99a')}${cloud(1400, 250, 0.6, '#ffe3d2', '#f1a99a')}${cloud(860, 300, 0.4, '#ffe3d2', '#f1a99a')}
+  ${birds(9, 820, 180, 460, 140, '#3b2a3a')}
+  <path d="M180 562 C 260 500, 360 490, 460 562Z" fill="#5d7f86"/>${palm(300, 548, 0.22, 0.3, fronds, '#3a2e26')}${palm(360, 552, 0.18, -0.4, fronds, '#3a2e26')}
+  <path d="M1080 562 C 1180 470, 1300 460, 1420 562Z" fill="#6c8c90" opacity=".85"/>
+  <rect y="558" width="1600" height="342" fill="url(#sea)"/>${glitter}${sparkle}
+  ${boat(420, 650, 0.8, '#e8463b')}${boat(760, 610, 0.55, '#f2b632')}${boat(250, 720, 0.9, '#2f7dd1')}
+  ${pier}${villas}
+  <path d="M-20 790 C 300 740, 700 790, 1000 770 S 1400 740, 1620 780 V900 H-20Z" fill="#e6c48c"/>
+  <path d="M-20 800 C 300 752, 700 802, 1000 782 S 1400 752, 1620 792 V900 H-20Z" fill="#f4dca8"/>
+  ${umbrella(560, 860, '#e8463b', '#ffffff')}${umbrella(820, 840, '#1aa1a8', '#ffffff')}${umbrella(1080, 860, '#f2b632', '#e8463b')}
+  ${palm(150, 930, 1.25, 1.4, fronds, '#5b4231')}${palm(40, 920, 1, 0.9, fronds, '#5b4231')}${palm(1470, 930, 1.2, -1.4, fronds, '#5b4231')}${palm(1580, 920, 0.95, -0.8, fronds, '#5b4231')}
+  ${corner(0, 940, 1, 9, 0.85, fronds)}${corner(1600, 940, -1, 9, 0.85, fronds)}
+  ${flower(170, 820, 1.3, '#fffaf0', '#ffcf3f')}${flower(240, 870, 1, '#fffaf0', '#ffcf3f')}${flower(1430, 830, 1.2, '#fffaf0', '#ffcf3f')}${flower(1360, 880, 1, '#ffe0ea', '#ffcf3f')}`);
+
+/* Opsi C: kota senja */
+seed = 11;
+const stars = times(120, () => `<circle cx="${R(0, 1600)}" cy="${R(0, 330)}" r="${R(0.8, 2.4)}" fill="#fff" opacity="${R(0.35, 0.95)}"/>`);
+const skyline = (count, base, minH, maxH, color, lit, windowColors) => times(count, (i) => {
+  const w = R(48, 110), x = (i * 1640) / count - 20 + R(-12, 12), h = R(minH, maxH), y = base - h;
+  let b = `<rect x="${x}" y="${y}" width="${w}" height="${h + 260}" fill="${color}"/>`;
+  if (rnd() > 0.7) b += `<rect x="${x + w / 2 - 2}" y="${y - 40}" width="4" height="40" fill="${color}"/><circle cx="${x + w / 2}" cy="${y - 42}" r="4" fill="#ff4d4d"/>`;
+  if (rnd() > 0.75) b += `<path d="M${x} ${y} L${x + w / 2} ${y - 50} L${x + w} ${y}Z" fill="${color}"/>`;
+  if (lit) b += times(Math.floor(h / 26), (r) => times(Math.floor((w - 10) / 18), (c) => rnd() > 0.45 ? `<rect x="${x + 8 + c * 18}" y="${y + 12 + r * 26}" width="9" height="13" fill="${pick(windowColors)}" opacity="${R(0.55, 1)}"/>` : ''));
+  return b;
+});
+const hotel = `<g transform="translate(1060 650)"><rect x="0" y="-430" width="170" height="430" fill="#191d3e"/>${times(16, (r) => times(6, (c) => `<rect x="${14 + c * 25}" y="${-414 + r * 25}" width="14" height="15" fill="${rnd() > 0.3 ? '#ffd77a' : '#2a3060'}"/>`))}<rect x="-30" y="-400" width="26" height="170" rx="4" fill="#2a1f3a"/>${'HOTEL'.split('').map((ch, i) => `<text x="-17" y="${-372 + i * 32}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="28" fill="#ff5a6e" style="paint-order:stroke;stroke:#ff9aa6;stroke-width:1px">${ch}</text>`).join('')}<rect x="20" y="-446" width="130" height="16" fill="#1aa1a8"/></g>`;
+const tower = `<g transform="translate(560 650)"><path d="M-40 0 L-26 -470 L26 -470 L40 0Z" fill="#1b2046"/><path d="M0 -470 L0 -560" stroke="#1b2046" stroke-width="8"/><circle cx="0" cy="-562" r="6" fill="#ff4d4d"/>${times(30, (r) => `<rect x="-20" y="${-455 + r * 15}" width="40" height="6" fill="#9fd8ff" opacity="${R(0.35, 0.85)}"/>`)}</g>`;
+const lamps = times(14, (i) => { const x = 90 + i * 110; return `<path d="M${x} 694 V650" stroke="#1a1d33" stroke-width="5"/><circle cx="${x}" cy="648" r="18" fill="#ffd77a" opacity=".25"/><circle cx="${x}" cy="648" r="6" fill="#ffe6a8"/>`; });
+const cars = times(18, (i) => { const x = R(0, 1600), red = i % 2; return `<rect x="${x}" y="${red ? 676 : 684}" width="${R(60, 140)}" height="3" rx="1.5" fill="${red ? '#ff5a5a' : '#fff2c2'}" opacity=".85"/>`; });
+const reflect = times(140, () => `<rect x="${R(0, 1600)}" y="${R(712, 890)}" width="${R(8, 40)}" height="3" fill="${pick(['#ffd77a', '#ffe6a8', '#ff7a8a', '#9fd8ff'])}" opacity="${R(0.25, 0.7)}"/>`);
+const darkLeaves = ['#0c1326', '#111a30', '#0a1020', '#15203a'];
+const sceneC = svg(
+  grad('sc', [[0, '#121840'], [0.45, '#43357a'], [0.72, '#b4607f'], [1, '#f1a274']]) + grad('rv', [[0, '#2a2552'], [1, '#0b0e22']]),
+  `<rect width="1600" height="900" fill="url(#sc)"/>${stars}
+  <circle cx="1320" cy="140" r="46" fill="#fff4d6"/><circle cx="1342" cy="128" r="44" fill="#1a1e48"/>
+  ${cloud(160, 260, 0.7, '#7a62a8', '#5c4a8c')}${cloud(900, 200, 0.55, '#7a62a8', '#5c4a8c')}${cloud(1180, 330, 0.5, '#8f6aa8', '#6a4f8e')}
+  <g transform="translate(420 150) rotate(-8)"><path d="M-40 0 H40 L52 -6 L40 6 H-40Z" fill="#dfe3f5"/><path d="M-6 0 L-28 -22 H-18 L8 0Z M-6 2 L-24 22 H-14 L8 2Z" fill="#c9cfe8"/><circle cx="-42" cy="0" r="4" fill="#ff4d4d"/><path d="M-60 2 H-300" stroke="#fff" stroke-width="2" opacity=".35"/></g>
+  ${skyline(22, 660, 120, 300, '#3a3c7a', false, [])}
+  ${skyline(18, 670, 160, 380, '#252a5c', true, ['#c9b06a', '#8fa6d8'])}
+  ${tower}${hotel}
+  ${skyline(14, 690, 110, 260, '#161a38', true, ['#ffd77a', '#ffe6a8', '#fff'])}
+  <rect y="700" width="1600" height="200" fill="url(#rv)"/>${reflect}
+  <rect x="0" y="690" width="1600" height="16" fill="#1a1d33"/>${times(9, (i) => `<path d="M${i * 200 - 40} 706 Q${i * 200 + 60} 770 ${i * 200 + 160} 706" stroke="#1a1d33" stroke-width="14" fill="none"/>`)}
+  ${lamps}${cars}
+  ${vine([[-30, -10], [140, 40], [260, 110], [420, 120]], 7, darkLeaves, '#0a0f1e')}
+  ${corner(0, 930, 1, 12, 0.95, darkLeaves)}${corner(1600, 930, -1, 12, 0.95, darkLeaves)}
+  ${times(10, (i) => `<circle cx="${R(40, 300) + (i % 2) * 1260}" cy="${R(700, 880)}" r="${R(2, 4)}" fill="#ffe6a8" opacity=".8"/>`)}`);
+
+document.getElementById('h1').innerHTML = sceneA + chrome('Menginap di mana saja, harganya pasti sejak awal');
+document.getElementById('h2').innerHTML = sceneB + chrome('Liburan berikutnya dimulai dari satu pencarian');
+document.getElementById('h3').innerHTML = sceneC + chrome('Bandingkan hotel dari lima penyedia sekaligus');
+}
+</script>

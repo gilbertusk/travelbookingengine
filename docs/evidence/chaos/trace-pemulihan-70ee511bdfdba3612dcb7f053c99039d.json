@@ -1,0 +1,2970 @@
+{
+  "data": [
+    {
+      "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+      "spans": [
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "9a10036368e4ed03",
+          "operationName": "pg.query:UPDATE payment",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369303994000,
+          "duration": 5748,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "UPDATE \"public\".\"payments\" SET \"status\" = CAST($1::text AS \"public\".\"payment_status\"), \"gateway_ref\" = $2, \"failure_reason\" = $3, \"updated_at\" = $4 WHERE (\"public\".\"payments\".\"id\" = $5 AND 1=1) RETURNING \"public\".\"payments\".\"id\", \"public\".\"payments\".\"booking_id\", \"public\".\"payments\".\"status\"::text, \"public\".\"payments\".\"amount_minor\", \"public\".\"payments\".\"currency\", \"public\".\"payments\".\"gateway_ref\", \"public\".\"payments\".\"failure_reason\", \"public\".\"payments\".\"idempotency_key\", \"public\".\"payments\".\"created_at\", \"public\".\"payments\".\"updated_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "03290f3308577977",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369304082000,
+          "duration": 1197,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "e829dab84176882c",
+          "operationName": "pg.query:UPDATE booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334552000,
+          "duration": 1733,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "UPDATE \"public\".\"saga_states\" SET \"current_step\" = CAST($1::text AS \"public\".\"saga_step\"), \"attempts\" = $2, \"last_error\" = $3, \"version\" = $4, \"updated_at\" = $5, \"step_status\" = CAST($6::text AS \"public\".\"saga_step_status\"), \"compensation_status\" = CAST($7::text AS \"public\".\"compensation_status\"), \"compensating_step\" = $8, \"deadline_at\" = $9, \"leased_until\" = $10 WHERE (\"public\".\"saga_states\".\"booking_id\" = $11 AND \"public\".\"saga_states\".\"version\" = $12)"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.5534265s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "ce66dfed4211da85",
+          "operationName": "tcp.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334686000,
+          "duration": 3509,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "network.local.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "network.local.port",
+              "type": "int64",
+              "value": 44100
+            },
+            {
+              "key": "network.peer.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "network.transport",
+              "type": "string",
+              "value": "tcp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-net"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.66.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "server.port",
+              "type": "string",
+              "value": "53083"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.6883141s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "bdddd3158f47fb9f",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369303937000,
+          "duration": 4859,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "58b9851173111c7e",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369303994000,
+          "duration": 184,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "16fd4bc11e5ef010",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334542000,
+          "duration": 156,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.54263775s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "82b61a1c3e8a42d4",
+          "operationName": "pg.query:INSERT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334898000,
+          "duration": 1307,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"consumed_messages\" (\"event_id\",\"event_type\",\"booking_id\",\"consumed_at\") VALUES ($1,$2,$3,$4) RETURNING \"public\".\"consumed_messages\".\"event_id\", \"public\".\"consumed_messages\".\"event_type\", \"public\".\"consumed_messages\".\"booking_id\", \"public\".\"consumed_messages\".\"consumed_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.89921315s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "5a79dd64e6848e60",
+          "operationName": "pg.query:SELECT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334894000,
+          "duration": 1733,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "SELECT \"public\".\"saga_states\".\"id\", \"public\".\"saga_states\".\"booking_id\", \"public\".\"saga_states\".\"current_step\"::text, \"public\".\"saga_states\".\"step_status\"::text, \"public\".\"saga_states\".\"compensation_status\"::text, \"public\".\"saga_states\".\"compensating_step\"::text, \"public\".\"saga_states\".\"attempts\", \"public\".\"saga_states\".\"last_error\", \"public\".\"saga_states\".\"deadline_at\", \"public\".\"saga_states\".\"leased_until\", \"public\".\"saga_states\".\"version\", \"public\".\"saga_states\".\"created_at\", \"public\".\"saga_states\".\"updated_at\" FROM \"public\".\"saga_states\" WHERE (\"public\".\"saga_states\".\"booking_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.8954265s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "32fb9d0e1c5aed62",
+          "operationName": "pg.query:INSERT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334904000,
+          "duration": 1905,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"booking_events\" (\"id\",\"booking_id\",\"sequence\",\"event_type\",\"payload\",\"occurred_at\") VALUES ($1,$2,$3,CAST($4::text AS \"public\".\"booking_event_type\"),$5,$6) RETURNING \"public\".\"booking_events\".\"id\", \"public\".\"booking_events\".\"booking_id\", \"public\".\"booking_events\".\"sequence\", \"public\".\"booking_events\".\"event_type\"::text, \"public\".\"booking_events\".\"payload\", \"public\".\"booking_events\".\"occurred_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.9055122s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "1a79fca66fb0a141",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334704000,
+          "duration": 34658,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "supplier"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.7218886s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "2b4751733de1d231",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334529000,
+          "duration": 114,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.52961665s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "1a2f10192a7a6c1b",
+          "operationName": "pg.query:SELECT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334529000,
+          "duration": 8226,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "SELECT \"public\".\"bookings\".\"id\", \"public\".\"bookings\".\"user_id\", \"public\".\"bookings\".\"status\"::text, \"public\".\"bookings\".\"supplier_id\", \"public\".\"bookings\".\"property_id\", \"public\".\"bookings\".\"city\", \"public\".\"bookings\".\"rate_plan_ref\", \"public\".\"bookings\".\"offer_terms\", \"public\".\"bookings\".\"refund_schedule\", \"public\".\"bookings\".\"check_in\", \"public\".\"bookings\".\"check_out\", \"public\".\"bookings\".\"guests\", \"public\".\"bookings\".\"lead_guest_name\", \"public\".\"bookings\".\"lead_guest_email\", \"public\".\"bookings\".\"amount_minor\", \"public\".\"bookings\".\"currency\", \"public\".\"bookings\".\"price_check\"::text, \"public\".\"bookings\".\"quoted_amount_minor\", \"public\".\"bookings\".\"quoted_currency\", \"public\".\"bookings\".\"price_lines\", \"public\".\"bookings\".\"hold_ref\", \"public\".\"bookings\".\"held_until\", \"public\".\"bookings\".\"payment_id\", \"public\".\"bookings\".\"supplier_ref\", \"public\".\"bookings\".\"refund_id\", \"public\".\"bookings\".\"failure_reason\", \"public\".\"bookings\".\"cancellation\"::text, \"public\".\"bookings\".\"review_reason\", \"public\".\"bookings\".\"review_from\"::text, \"public\".\"bookings\".\"cancel_refund_minor\", \"public\".\"bookings\".\"cancel_refund_currency\", \"public\".\"bookings\".\"cancel_refund_percent\", \"public\".\"bookings\".\"cancel_requested_at\", \"public\".\"bookings\".\"cancel_step\"::text, \"public\".\"bookings\".\"cancel_deadline_at\", \"public\".\"bookings\".\"idempotency_key\", \"public\".\"bookings\".\"version\", \"public\".\"bookings\".\"created_at\", \"public\".\"bookings\".\"updated_at\" FROM \"public\".\"bookings\" WHERE (\"public\".\"bookings\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.5336728s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "a52842847e797f95",
+          "operationName": "pg.query:COMMIT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334558000,
+          "duration": 1961,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "COMMIT"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.5595405s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "82ea7d80cd1fd2da",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334890000,
+          "duration": 104,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.8906118s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "651bd971cb6c79ed",
+          "operationName": "dns.lookup",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "77b9480432734a54"
+            }
+          ],
+          "startTime": 1796369334705000,
+          "duration": 1343,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-dns"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.65.0"
+            },
+            {
+              "key": "peer.ipv6",
+              "type": "string",
+              "value": "::1"
+            },
+            {
+              "key": "peer[1].ipv4",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "0c6b05bb70baa18b",
+          "operationName": "pg.query:SELECT payment",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369303967000,
+          "duration": 19243,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "SELECT \"public\".\"refunds\".\"id\", \"public\".\"refunds\".\"payment_id\", \"public\".\"refunds\".\"status\"::text, \"public\".\"refunds\".\"reason\"::text, \"public\".\"refunds\".\"amount_minor\", \"public\".\"refunds\".\"currency\", \"public\".\"refunds\".\"gateway_ref\", \"public\".\"refunds\".\"request_id\", \"public\".\"refunds\".\"created_at\", \"public\".\"refunds\".\"updated_at\" FROM \"public\".\"refunds\" WHERE \"public\".\"refunds\".\"payment_id\" = $1 OFFSET $2"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "57dede3e249df9cc",
+          "operationName": "pg.query:UPDATE booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334546000,
+          "duration": 2087,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "UPDATE \"public\".\"bookings\" SET \"status\" = CAST($1::text AS \"public\".\"booking_status\"), \"refund_schedule\" = $2, \"amount_minor\" = $3, \"currency\" = $4, \"price_lines\" = $5, \"price_check\" = $6, \"quoted_amount_minor\" = $7, \"quoted_currency\" = $8, \"hold_ref\" = $9, \"held_until\" = $10, \"payment_id\" = $11, \"supplier_ref\" = $12, \"refund_id\" = $13, \"failure_reason\" = $14, \"cancellation\" = $15, \"review_reason\" = $16, \"review_from\" = $17, \"cancel_refund_minor\" = $18, \"cancel_refund_currency\" = $19, \"cancel_refund_percent\" = $20, \"cancel_requested_at\" = $21, \"cancel_step\" = $22, \"cancel_deadline_at\" = $23, \"version\" = $24, \"updated_at\" = $25 WHERE (\"public\".\"bookings\".\"id\" = $26 AND \"public\".\"bookings\".\"version\" = $27)"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.5476033s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "2a01cd2c9fabb516",
+          "operationName": "pg.query:UPDATE booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334900000,
+          "duration": 2827,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "UPDATE \"public\".\"bookings\" SET \"status\" = CAST($1::text AS \"public\".\"booking_status\"), \"refund_schedule\" = $2, \"amount_minor\" = $3, \"currency\" = $4, \"price_lines\" = $5, \"price_check\" = $6, \"quoted_amount_minor\" = $7, \"quoted_currency\" = $8, \"hold_ref\" = $9, \"held_until\" = $10, \"payment_id\" = $11, \"supplier_ref\" = $12, \"refund_id\" = $13, \"failure_reason\" = $14, \"cancellation\" = $15, \"review_reason\" = $16, \"review_from\" = $17, \"cancel_refund_minor\" = $18, \"cancel_refund_currency\" = $19, \"cancel_refund_percent\" = $20, \"cancel_requested_at\" = $21, \"cancel_step\" = $22, \"cancel_deadline_at\" = $23, \"version\" = $24, \"updated_at\" = $25 WHERE (\"public\".\"bookings\".\"id\" = $26 AND \"public\".\"bookings\".\"version\" = $27)"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.90197325s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "64e38d328cd00b11",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334894000,
+          "duration": 102,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.89461105s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "9355905f45c20460",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334896000,
+          "duration": 89,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.8966043s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "8541e78158a279df",
+          "operationName": "tcp.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "77b9480432734a54"
+            }
+          ],
+          "startTime": 1796369334705000,
+          "duration": 6210,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "network.local.address",
+              "type": "string",
+              "value": "::1"
+            },
+            {
+              "key": "network.local.port",
+              "type": "int64",
+              "value": 44102
+            },
+            {
+              "key": "network.peer.address",
+              "type": "string",
+              "value": "::1"
+            },
+            {
+              "key": "network.transport",
+              "type": "string",
+              "value": "tcp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-net"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.66.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "6894d6c5b97e4f85",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369303966000,
+          "duration": 626,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "e2ac71171fb38ff4",
+          "operationName": "POST",
+          "references": [],
+          "startTime": 1796369303893000,
+          "duration": 212880,
+          "tags": [
+            {
+              "key": "client.address",
+              "type": "string",
+              "value": "::1"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "network.peer.address",
+              "type": "string",
+              "value": "::1"
+            },
+            {
+              "key": "network.peer.port",
+              "type": "int64",
+              "value": 1577
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-http"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.222.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 16046
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/webhooks/midtrans"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "f6aaaa9b00f5721b",
+          "operationName": "pg.query:SELECT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334539000,
+          "duration": 1924,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "SELECT \"public\".\"saga_states\".\"id\", \"public\".\"saga_states\".\"booking_id\", \"public\".\"saga_states\".\"current_step\"::text, \"public\".\"saga_states\".\"step_status\"::text, \"public\".\"saga_states\".\"compensation_status\"::text, \"public\".\"saga_states\".\"compensating_step\"::text, \"public\".\"saga_states\".\"attempts\", \"public\".\"saga_states\".\"last_error\", \"public\".\"saga_states\".\"deadline_at\", \"public\".\"saga_states\".\"leased_until\", \"public\".\"saga_states\".\"version\", \"public\".\"saga_states\".\"created_at\", \"public\".\"saga_states\".\"updated_at\" FROM \"public\".\"saga_states\" WHERE (\"public\".\"saga_states\".\"booking_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.54052165s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "40b644e1fbd2eb22",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334539000,
+          "duration": 141,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.53963055s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "0b03bcf0bf71ef21",
+          "operationName": "pg.query:INSERT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334549000,
+          "duration": 1792,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"booking_events\" (\"id\",\"booking_id\",\"sequence\",\"event_type\",\"payload\",\"occurred_at\") VALUES ($1,$2,$3,CAST($4::text AS \"public\".\"booking_event_type\"),$5,$6) RETURNING \"public\".\"booking_events\".\"id\", \"public\".\"booking_events\".\"booking_id\", \"public\".\"booking_events\".\"sequence\", \"public\".\"booking_events\".\"event_type\"::text, \"public\".\"booking_events\".\"payload\", \"public\".\"booking_events\".\"occurred_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.55045595s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "9d061fa560e0ae61",
+          "operationName": "pg.query:SELECT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334891000,
+          "duration": 2031,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "SELECT \"public\".\"bookings\".\"id\", \"public\".\"bookings\".\"user_id\", \"public\".\"bookings\".\"status\"::text, \"public\".\"bookings\".\"supplier_id\", \"public\".\"bookings\".\"property_id\", \"public\".\"bookings\".\"city\", \"public\".\"bookings\".\"rate_plan_ref\", \"public\".\"bookings\".\"offer_terms\", \"public\".\"bookings\".\"refund_schedule\", \"public\".\"bookings\".\"check_in\", \"public\".\"bookings\".\"check_out\", \"public\".\"bookings\".\"guests\", \"public\".\"bookings\".\"lead_guest_name\", \"public\".\"bookings\".\"lead_guest_email\", \"public\".\"bookings\".\"amount_minor\", \"public\".\"bookings\".\"currency\", \"public\".\"bookings\".\"price_check\"::text, \"public\".\"bookings\".\"quoted_amount_minor\", \"public\".\"bookings\".\"quoted_currency\", \"public\".\"bookings\".\"price_lines\", \"public\".\"bookings\".\"hold_ref\", \"public\".\"bookings\".\"held_until\", \"public\".\"bookings\".\"payment_id\", \"public\".\"bookings\".\"supplier_ref\", \"public\".\"bookings\".\"refund_id\", \"public\".\"bookings\".\"failure_reason\", \"public\".\"bookings\".\"cancellation\"::text, \"public\".\"bookings\".\"review_reason\", \"public\".\"bookings\".\"review_from\"::text, \"public\".\"bookings\".\"cancel_refund_minor\", \"public\".\"bookings\".\"cancel_refund_currency\", \"public\".\"bookings\".\"cancel_refund_percent\", \"public\".\"bookings\".\"cancel_requested_at\", \"public\".\"bookings\".\"cancel_step\"::text, \"public\".\"bookings\".\"cancel_deadline_at\", \"public\".\"bookings\".\"idempotency_key\", \"public\".\"bookings\".\"version\", \"public\".\"bookings\".\"created_at\", \"public\".\"bookings\".\"updated_at\" FROM \"public\".\"bookings\" WHERE (\"public\".\"bookings\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.89257545s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "5a89db18d6345d92",
+          "operationName": "pg.query:BEGIN booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334896000,
+          "duration": 1079,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "BEGIN"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.8970995s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "ae1cbc79256b7c25",
+          "operationName": "pg.query:UPDATE booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334911000,
+          "duration": 1780,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "UPDATE \"public\".\"saga_states\" SET \"current_step\" = CAST($1::text AS \"public\".\"saga_step\"), \"attempts\" = $2, \"last_error\" = $3, \"version\" = $4, \"updated_at\" = $5, \"compensating_step\" = $6, \"deadline_at\" = $7, \"leased_until\" = $8, \"step_status\" = CAST($9::text AS \"public\".\"saga_step_status\"), \"compensation_status\" = CAST($10::text AS \"public\".\"compensation_status\") WHERE (\"public\".\"saga_states\".\"booking_id\" = $11 AND \"public\".\"saga_states\".\"version\" = $12)"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.9124499s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "e279216b90907d19",
+          "operationName": "pg.query:INSERT payment",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369303942000,
+          "duration": 17932,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"webhook_events\" (\"id\",\"provider_event_id\",\"payload\",\"created_at\") VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "5dfa85d47f778086",
+          "operationName": "pg-pool.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369303961000,
+          "duration": 211,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.postgresql.idle.timeout.millis",
+              "type": "int64",
+              "value": 10000
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "dde6b7e495269217",
+          "operationName": "pg.query:INSERT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334544000,
+          "duration": 1428,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"consumed_messages\" (\"event_id\",\"event_type\",\"booking_id\",\"consumed_at\") VALUES ($1,$2,$3,$4) RETURNING \"public\".\"consumed_messages\".\"event_id\", \"public\".\"consumed_messages\".\"event_type\", \"public\".\"consumed_messages\".\"booking_id\", \"public\".\"consumed_messages\".\"consumed_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.54527385s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "f68798bf11af254c",
+          "operationName": "pg.query:INSERT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334555000,
+          "duration": 2082,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"outbox\" (\"id\",\"booking_id\",\"channel\",\"message_type\",\"payload\",\"correlation_id\",\"causation_id\",\"traceparent\",\"occurred_at\",\"created_at\",\"attempts\") VALUES ($1,$2,CAST($3::text AS \"public\".\"outbox_channel\"),$4,$5,$6,$7,$8,$9,$10,$11) RETURNING \"public\".\"outbox\".\"id\", \"public\".\"outbox\".\"sequence\", \"public\".\"outbox\".\"booking_id\", \"public\".\"outbox\".\"channel\"::text, \"public\".\"outbox\".\"message_type\", \"public\".\"outbox\".\"payload\", \"public\".\"outbox\".\"correlation_id\", \"public\".\"outbox\".\"causation_id\", \"public\".\"outbox\".\"traceparent\", \"public\".\"outbox\".\"occurred_at\", \"public\".\"outbox\".\"created_at\", \"public\".\"outbox\".\"published_at\", \"public\".\"outbox\".\"attempts\", \"public\".\"outbox\".\"last_error\", \"public\".\"outbox\".\"rejected_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.55660095s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "6cc1eac8437d2a63",
+          "operationName": "pg.query:BEGIN booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334542000,
+          "duration": 896,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "BEGIN"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.54300765s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "8e8236b263ec5677",
+          "operationName": "pg.query:COMMIT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334916000,
+          "duration": 2635,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "COMMIT"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.9178771s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "0b6c184b99957d1d",
+          "operationName": "pg.query:INSERT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334907000,
+          "duration": 3098,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"outbox\" (\"id\",\"booking_id\",\"channel\",\"message_type\",\"payload\",\"correlation_id\",\"causation_id\",\"traceparent\",\"occurred_at\",\"created_at\",\"attempts\") VALUES ($1,$2,CAST($3::text AS \"public\".\"outbox_channel\"),$4,$5,$6,$7,$8,$9,$10,$11) RETURNING \"public\".\"outbox\".\"id\", \"public\".\"outbox\".\"sequence\", \"public\".\"outbox\".\"booking_id\", \"public\".\"outbox\".\"channel\"::text, \"public\".\"outbox\".\"message_type\", \"public\".\"outbox\".\"payload\", \"public\".\"outbox\".\"correlation_id\", \"public\".\"outbox\".\"causation_id\", \"public\".\"outbox\".\"traceparent\", \"public\".\"outbox\".\"occurred_at\", \"public\".\"outbox\".\"created_at\", \"public\".\"outbox\".\"published_at\", \"public\".\"outbox\".\"attempts\", \"public\".\"outbox\".\"last_error\", \"public\".\"outbox\".\"rejected_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.90910875s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "f66ffa00cea35ad9",
+          "operationName": "POST",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334685000,
+          "duration": 17732,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.request.method_original",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 201
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "network.peer.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "network.peer.port",
+              "type": "int64",
+              "value": 53083
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-undici"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.32.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 53083
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "url.full",
+              "type": "string",
+              "value": "http://127.0.0.1:53083/sky/bookings"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/sky/bookings"
+            },
+            {
+              "key": "url.query",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.6944257s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "19776c771369ecea",
+          "operationName": "pg.query:SELECT payment",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369303961000,
+          "duration": 3399,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "SELECT \"public\".\"payments\".\"id\", \"public\".\"payments\".\"booking_id\", \"public\".\"payments\".\"status\"::text, \"public\".\"payments\".\"amount_minor\", \"public\".\"payments\".\"currency\", \"public\".\"payments\".\"gateway_ref\", \"public\".\"payments\".\"failure_reason\", \"public\".\"payments\".\"idempotency_key\", \"public\".\"payments\".\"created_at\", \"public\".\"payments\".\"updated_at\" FROM \"public\".\"payments\" WHERE (\"public\".\"payments\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "425eb432b3851df2",
+          "operationName": "pg.query:UPDATE payment",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369304083000,
+          "duration": 20163,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "payment"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "UPDATE \"public\".\"webhook_events\" SET \"outcome\" = CAST($1::text AS \"public\".\"webhook_outcome\"), \"processed_at\" = $2, \"payment_id\" = $3 WHERE (\"public\".\"webhook_events\".\"provider_event_id\" = $4 AND 1=1) RETURNING \"public\".\"webhook_events\".\"id\", \"public\".\"webhook_events\".\"provider_event_id\", \"public\".\"webhook_events\".\"payload\", \"public\".\"webhook_events\".\"processed_at\", \"public\".\"webhook_events\".\"outcome\"::text, \"public\".\"webhook_events\".\"payment_id\", \"public\".\"webhook_events\".\"created_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "014b2714d6aee1e5",
+          "operationName": "pg.query:INSERT booking",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334914000,
+          "duration": 2339,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "booking"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"outbox\" (\"id\",\"booking_id\",\"channel\",\"message_type\",\"payload\",\"correlation_id\",\"causation_id\",\"traceparent\",\"occurred_at\",\"created_at\",\"attempts\") VALUES ($1,$2,CAST($3::text AS \"public\".\"outbox_channel\"),$4,$5,$6,$7,$8,$9,$10,$11) RETURNING \"public\".\"outbox\".\"id\", \"public\".\"outbox\".\"sequence\", \"public\".\"outbox\".\"booking_id\", \"public\".\"outbox\".\"channel\"::text, \"public\".\"outbox\".\"message_type\", \"public\".\"outbox\".\"payload\", \"public\".\"outbox\".\"correlation_id\", \"public\".\"outbox\".\"causation_id\", \"public\".\"outbox\".\"traceparent\", \"public\".\"outbox\".\"occurred_at\", \"public\".\"outbox\".\"created_at\", \"public\".\"outbox\".\"published_at\", \"public\".\"outbox\".\"attempts\", \"public\".\"outbox\".\"last_error\", \"public\".\"outbox\".\"rejected_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.9157295s"
+          ]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "77b9480432734a54",
+          "operationName": "pg.connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "1a79fca66fb0a141"
+            }
+          ],
+          "startTime": 1796369334705000,
+          "duration": 34052,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "supplier"
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": ["clock skew adjustment disabled; not applying calculated delta of -697.35µs"]
+        },
+        {
+          "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+          "spanID": "7b31bb21912ba48e",
+          "operationName": "pg.query:INSERT supplier",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "70ee511bdfdba3612dcb7f053c99039d",
+              "spanID": "e2ac71171fb38ff4"
+            }
+          ],
+          "startTime": 1796369334739000,
+          "duration": 9479,
+          "tags": [
+            {
+              "key": "db.namespace",
+              "type": "string",
+              "value": "supplier"
+            },
+            {
+              "key": "db.query.text",
+              "type": "string",
+              "value": "INSERT INTO \"public\".\"supplier_requests\" (\"id\",\"supplier_code\",\"operation\",\"outcome\",\"error_kind\",\"attempt_number\",\"request_payload\",\"response_payload\",\"latency_ms\",\"idempotency_key\",\"correlation_id\",\"created_at\") VALUES ($1,$2,CAST($3::text AS \"public\".\"supplier_operation\"),CAST($4::text AS \"public\".\"request_outcome\"),$5,$6,$7,$8,$9,$10,$11,$12) RETURNING \"public\".\"supplier_requests\".\"id\", \"public\".\"supplier_requests\".\"supplier_code\", \"public\".\"supplier_requests\".\"operation\"::text, \"public\".\"supplier_requests\".\"outcome\"::text, \"public\".\"supplier_requests\".\"error_kind\", \"public\".\"supplier_requests\".\"attempt_number\", \"public\".\"supplier_requests\".\"request_payload\", \"public\".\"supplier_requests\".\"response_payload\", \"public\".\"supplier_requests\".\"latency_ms\", \"public\".\"supplier_requests\".\"idempotency_key\", \"public\".\"supplier_requests\".\"correlation_id\", \"public\".\"supplier_requests\".\"created_at\""
+            },
+            {
+              "key": "db.system.name",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "@opentelemetry/instrumentation-pg"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.74.0"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "localhost"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 32783
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -30.74429915s"
+          ]
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "payment-service",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "test"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "amd64"
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "24.15.0"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "0.0.0"
+            }
+          ]
+        },
+        "p2": {
+          "serviceName": "booking-service",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "test"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "amd64"
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "24.15.0"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "0.0.0"
+            }
+          ]
+        },
+        "p3": {
+          "serviceName": "supplier-service",
+          "tags": [
+            {
+              "key": "deployment.environment.name",
+              "type": "string",
+              "value": "test"
+            },
+            {
+              "key": "host.arch",
+              "type": "string",
+              "value": "amd64"
+            },
+            {
+              "key": "process.runtime.description",
+              "type": "string",
+              "value": "Node.js"
+            },
+            {
+              "key": "process.runtime.name",
+              "type": "string",
+              "value": "nodejs"
+            },
+            {
+              "key": "process.runtime.version",
+              "type": "string",
+              "value": "24.15.0"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "0.0.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}
