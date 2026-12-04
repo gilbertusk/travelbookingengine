@@ -25,6 +25,8 @@ export const CHAOS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../.c
 
 const DAY_MS = 24 * 60 * 60 * 1_000
 const JAEGER_POLL_MS = 1_000
+/** Lebih panjang dari jendela ekspor BatchSpanProcessor (5 detik). */
+const TRACE_SETTLE_MS = 6_000
 
 export interface ChaosSystemOptions {
   /** Durasi hold lokal. Bawaan produksi (15 menit) kecuali skenario yang menunggu kedaluwarsa. */
@@ -158,15 +160,27 @@ export async function captureTrace(
 
   const url = `${inject('jaeger').queryUrl}/api/traces/${traceId}`
   let body = ''
-  // Span diekspor berkelompok (BatchSpanProcessor, lima detik).
+  let previousSpans = -1
+  // Span diekspor berkelompok (BatchSpanProcessor, lima detik), per proses.
+  // Versi pertama mengunduh begitu ada span pertama, dan trace skenario 3
+  // hanya berisi webhook payment-service: span booking-service yang baru
+  // dinyalakan ulang — inti pemulihannya — belum tiba. Kini ditunggu sampai
+  // span booking-service ada DAN jumlah span tidak berubah selama satu
+  // jendela ekspor penuh.
   await eventually(
-    `trace ${traceId} tersedia di Jaeger`,
+    `trace ${traceId} lengkap di Jaeger: memuat booking-service, jumlah span stabil`,
     async () => {
+      await new Promise((resolve) => setTimeout(resolve, TRACE_SETTLE_MS))
       const response = await request(url)
       body = await response.body.text()
-      return response.statusCode === 200 && body.includes('"spans"')
+      const spans = body.split('"spanID"').length - 1
+      const isStable = spans > 0 && spans === previousSpans
+      previousSpans = spans
+      return (
+        response.statusCode === 200 && isStable && body.includes('"serviceName":"booking-service"')
+      )
     },
-    30_000,
+    90_000,
   )
   await mkdir(CHAOS_DIR, { recursive: true })
   const file = `trace-${label}-${traceId}.json`

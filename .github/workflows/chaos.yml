@@ -57,6 +57,7 @@ jobs:
           name: chaos-report
           path: tests/saga/.chaos/
           if-no-files-found: warn
+          include-hidden-files: true
 
       - name: Log service dari skenario yang gagal
         if: failure()
@@ -65,3 +66,4 @@ jobs:
           name: chaos-logs
           path: tests/saga/.logs/
           if-no-files-found: ignore
+          include-hidden-files: true

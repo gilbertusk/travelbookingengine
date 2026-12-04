@@ -77,6 +77,18 @@ async function readTests() {
   )
 }
 
+/**
+ * Uji yang tidak pernah selesai — worker vitest mati di tengah berkasnya —
+ * tercatat `pending` tanpa pesan galat. Tanpa keterangan ini laporannya
+ * menampilkan baris gagal yang kosong, dan pembaca menyangka asersinya diam.
+ */
+function failureText(test) {
+  if (test.failure !== '') return test.failure
+  if (test.status === 'pending')
+    return 'tidak selesai: worker vitest berhenti di tengah berkas (lihat "Unhandled Errors" di keluaran vitest)'
+  return `berstatus ${test.status} tanpa pesan galat`
+}
+
 function seconds(ms) {
   return ms === null || ms === undefined ? '—' : `${(ms / 1000).toFixed(1)} dtk`
 }
@@ -117,7 +129,7 @@ function render(tests, records) {
   const failed = tests.filter((test) => test.status !== 'passed')
   if (failed.length > 0) {
     lines.push('## Gagal', '')
-    for (const test of failed) lines.push(`- **${test.name}** — ${test.failure}`)
+    for (const test of failed) lines.push(`- **${test.name}** — ${failureText(test)}`)
     lines.push('')
   }
   return lines.join('\n')
