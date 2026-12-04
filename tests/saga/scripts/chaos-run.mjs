@@ -91,7 +91,12 @@ function render(tests, records) {
     '| -------- | ----- | --------- | ------------- | ------------ | ----------- | ---------- |',
   ]
   for (const test of tests) {
-    const result = records.find((record) => test.name.includes(record.title))
+    // Tanpa membedakan huruf besar-kecil: nama uji "8. penyedia pembayaran…"
+    // dan judul catatan "Penyedia pembayaran…" adalah skenario yang sama.
+    // Versi pertama peka huruf, dan skenario 8 tampil tanpa angka di laporan.
+    const result = records.find((record) =>
+      test.name.toLowerCase().includes(record.title.toLowerCase()),
+    )
     const finals =
       result === undefined
         ? '—'

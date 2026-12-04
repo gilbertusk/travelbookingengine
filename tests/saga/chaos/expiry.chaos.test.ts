@@ -138,9 +138,11 @@ describe('chaos di sekitar batas waktu hold', () => {
     const journeys = await heldLoad(system, 2)
     const ids = journeys.map((journey) => journey.bookingId)
     const codes: number[] = []
+    const paymentIds: string[] = []
 
     for (const journey of journeys) {
       const paymentId = await paymentIntent(system, journey)
+      paymentIds.push(paymentId)
       const settled = randomUUID()
       const notify = async (status: 'settlement' | 'pending', transactionId: string) => {
         codes.push(
@@ -171,7 +173,18 @@ describe('chaos di sekitar batas waktu hold', () => {
       )
       expect(recorded).toHaveLength(1)
     }
-    expect(system.midtrans.refunds).toHaveLength(0)
+    // Disaring menurut pembayaran skenario ini: daftar refund stub Midtrans
+    // dipakai bersama seluruh berkas, dan `reset()` sengaja tidak
+    // mengosongkannya. Versi pertama membandingkan seluruh daftar dan gagal
+    // dengan 2 — keduanya refund milik skenario 8, bukan cacat sistem.
+    const ownRefunds = system.midtrans.refunds.filter(
+      (refund) => refund.orderId !== undefined && paymentIds.includes(refund.orderId),
+    )
+    expect(ownRefunds).toHaveLength(0)
+    // Dan dari sisi payment-service: tidak ada refund yang bahkan dicatat.
+    for (const paymentId of paymentIds) {
+      expect(await refundsOf(system.db.payment, paymentId)).toHaveLength(0)
+    }
     await record({
       id: 'webhook-duplicate-reversed',
       title: 'Penyedia pembayaran mengirim webhook ganda dengan urutan terbalik',

@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { request } from 'undici'
 import { inject } from 'vitest'
+import { z } from 'zod'
 import { statusesOf } from '../harness/db.js'
 import { createInfraControl, type InfraControl } from '../harness/infra-control.js'
 import { FINAL_STATUSES } from '../harness/invariants.js'
@@ -23,6 +24,7 @@ import { eventually, waitFor } from '../harness/waits.js'
 export const CHAOS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../.chaos')
 
 const DAY_MS = 24 * 60 * 60 * 1_000
+const JAEGER_POLL_MS = 1_000
 
 export interface ChaosSystemOptions {
   /** Durasi hold lokal. Bawaan produksi (15 menit) kecuali skenario yang menunggu kedaluwarsa. */
@@ -130,22 +132,29 @@ export async function record(result: ScenarioRecord): Promise<void> {
 }
 
 /**
- * Mengunduh trace pemesanan dari Jaeger: trace TERAKHIR yang dicatat
- * booking-service untuk pemesanan itu — pada skenario pemulihan, trace yang
- * menuntaskannya setelah kegagalan dicabut. Berkasnya disimpan apa adanya;
- * seluruh isinya berasal dari kontainer uji sekali pakai.
+ * Mengunduh trace pemesanan dari Jaeger: trace TERAKHIR yang menyebut
+ * pemesanan itu — pada skenario pemulihan, trace yang menuntaskannya setelah
+ * kegagalan dicabut. Berkasnya disimpan apa adanya; seluruh isinya berasal
+ * dari kontainer uji sekali pakai.
+ *
+ * Pengenal trace dicari dua jalan, berurutan:
+ *
+ * 1. Log keempat service. Versi pertama hanya membaca log booking-service,
+ *    dan gagal pada skenario 3: `system.booking` setelah restart adalah proses
+ *    BARU, dan proses itu tidak menulis satu baris pun yang menyebut
+ *    `bookingId` bersama `traceId` — langkah yang dituntaskannya dicatat
+ *    payment-service dan supplier-service.
+ * 2. Bila log tidak menyebutnya, API pencarian Jaeger: trace booking-service
+ *    sejam terakhir yang span-nya menyebut pemesanan itu (URL HTTP dan kunci
+ *    pesan memuat `bookingId`). Ditolak: menebak dari trace terbaru tanpa
+ *    memeriksa isinya — laporan akan memuat trace pemesanan lain.
  */
 export async function captureTrace(
   system: System,
   bookingId: string,
   label: string,
 ): Promise<string> {
-  const line = [...system.booking.logs]
-    .reverse()
-    .find((entry) => entry.raw.bookingId === bookingId && typeof entry.raw.traceId === 'string')
-  const traceId = line === undefined ? undefined : String(line.raw.traceId)
-  if (traceId === undefined)
-    throw new Error(`log booking-service tidak menyebut trace ${bookingId}`)
+  const traceId = traceIdFromLogs(system, bookingId) ?? (await traceIdFromJaeger(bookingId))
 
   const url = `${inject('jaeger').queryUrl}/api/traces/${traceId}`
   let body = ''
@@ -163,4 +172,56 @@ export async function captureTrace(
   const file = `trace-${label}-${traceId}.json`
   await writeFile(join(CHAOS_DIR, file), body, 'utf8')
   return file
+}
+
+/** Baris log terakhir (menurut waktu pino) yang menyebut pemesanan dan trace-nya. */
+function traceIdFromLogs(system: System, bookingId: string): string | undefined {
+  const services = [system.booking, system.payment, system.supplierService, system.pricing]
+  const lines = services
+    .flatMap((service) => service.logs)
+    .filter((entry) => entry.raw.bookingId === bookingId && typeof entry.raw.traceId === 'string')
+    .map((entry) => ({ time: Number(entry.raw.time ?? 0), traceId: String(entry.raw.traceId) }))
+    .sort((a, b) => a.time - b.time)
+  return lines.at(-1)?.traceId
+}
+
+const JaegerSearchSchema = z.object({
+  data: z.array(
+    z.object({
+      traceID: z.string(),
+      spans: z.array(z.looseObject({ startTime: z.number() })),
+    }),
+  ),
+})
+
+/**
+ * Trace booking-service terbaru yang span-nya menyebut pemesanan itu. Bila
+ * tidak pernah ada, `eventually` melempar galat yang menyebut pemesanannya.
+ */
+async function traceIdFromJaeger(bookingId: string): Promise<string> {
+  const url = `${inject('jaeger').queryUrl}/api/traces?service=booking-service&lookback=1h&limit=50`
+  let found: string | undefined
+  // Span diekspor berkelompok; trace pemulihan bisa belum tiba di Jaeger.
+  // Satu detik antar-tanya, bukan 100 ms bawaan: tiap jawaban memuat 50 trace.
+  await eventually(
+    `log service tidak menyebut trace ${bookingId}, dan Jaeger tidak menyimpan trace yang menyebutnya`,
+    async () => {
+      await new Promise((resolve) => setTimeout(resolve, JAEGER_POLL_MS))
+      const response = await request(url)
+      if (response.statusCode !== 200) return false
+      const { data } = JaegerSearchSchema.parse(await response.body.json())
+      found = data
+        .filter((trace) => JSON.stringify(trace.spans).includes(bookingId))
+        .map((trace) => ({
+          traceId: trace.traceID,
+          startedAt: Math.max(...trace.spans.map((span) => span.startTime)),
+        }))
+        .sort((a, b) => a.startedAt - b.startedAt)
+        .at(-1)?.traceId
+      return found !== undefined
+    },
+    30_000,
+  )
+  if (found === undefined) throw new Error(`trace ${bookingId} hilang setelah ditemukan`)
+  return found
 }
